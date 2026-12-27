@@ -1,26 +1,30 @@
 # HelpingHands — Community Social Development Events Platform
 
-**Live Site:** https://client-mohammedshohelinfo-1737.vercel.app
+**Live Site:** https://client-mohammedshohelinfo-1737.vercel.app  
+**Client Repository:** https://github.com/codewithmohammedshohel/B14-A8_Cat-Hermione/tree/main/client  
+**Server Repository:** https://github.com/codewithmohammedshohel/B14-A8_Cat-Hermione/tree/main/server
 
-HelpingHands is a community-driven social development event management platform where people can create, discover, join, and manage local initiatives such as cleanups, donation drives, tree plantations, and more.
+HelpingHands is a community-driven social development event management platform where people can create, discover, join, and manage local social service events such as cleanups, plantation drives, donation campaigns, and community support initiatives.
 
 ## Features
 
-- **Community Event Discovery:** Browse upcoming social development events in a clean grid layout with search and event-type filtering, so it’s easy to find causes that matter near you.
-- **Secure Authentication:** Email/password registration and login with password validation, plus Google social login powered by BetterAuth and MongoDB adapter.
-- **Create & Manage Events:** Logged-in users can create future-dated community events, update their own event details, and delete events they no longer need.
-- **Join & Track Participation:** Users can view event details and join upcoming initiatives, then track all joined events in a dedicated page sorted by event date.
-- **Protected & Personalized Experience:** Private routes for creating, managing, and joined events, JWT-protected API actions, user profile dropdown navigation, and a light/dark theme toggle across the full interface.
+- **Community Event Discovery:** Browse upcoming social development events in a responsive grid with search and event-type filtering, making it easy to find local causes to support.
+- **Secure Authentication:** Email/password registration and login with validation, plus Google social login using BetterAuth with MongoDB adapter.
+- **Create & Manage Events:** Logged-in users can create future-dated events, update their own event details, and delete events they organized.
+- **Join & Track Participation:** Users can view event details and join upcoming initiatives; joined events are saved in the database and shown in a dedicated page sorted by event date.
+- **Personalized Protected Experience:** Private routes (Create Event, Manage Events, Joined Events, Profile) use session-aware route protection, JWT-protected API actions, profile dropdown navigation, and a light/dark theme toggle.
+- **Profile & UX Enhancements:** Users can update their name and profile photo from the Profile page, and loading skeletons/spinners improve the experience while data is loading.
 
 ## Pages & Routes
 
-- `/` — Home page with banner, features, upcoming events, gallery, and newsletter
+- `/` — Home page (banner, features, recent upcoming events, gallery, newsletter)
 - `/events` — Public upcoming events listing (search + filter)
-- `/events/:id` — Public event details with join action
+- `/events/[id]` — Public event details page (Join Event requires login)
 - `/create-event` — Private route to create a new event
-- `/manage-events` — Private route to update/delete your created events
-- `/joined-events` — Private route to view events you have joined
-- `/login` — Login page (email/password + Google)
+- `/manage-events` — Private route to manage/update/delete your created events
+- `/joined-events` — Private route to view joined events
+- `/profile` — Private route to view/update profile
+- `/login` — Login page
 - `/register` — Registration page
 
 ## Tech Stack
@@ -36,12 +40,19 @@ HelpingHands is a community-driven social development event management platform 
 ### Server
 - Node.js + Express.js
 - MongoDB
-- JWT (jsonwebtoken)
+- JWT (`jsonwebtoken`)
 - CORS + dotenv
+
+## Authentication & Security
+
+- BetterAuth handles email/password and Google authentication on the client.
+- MongoDB adapter stores BetterAuth data in MongoDB.
+- Express API uses JWT verification for protected actions (create/update/delete/join/joined/manage endpoints).
+- Private routes are protected on the client with an auth guard that waits for session loading before redirecting.
 
 ## Environment Variables
 
-Create a `.env.local` file in the `client` folder using `client/.env.example` as a reference:
+### Client (`client/.env.local`)
 
 ```env
 NEXT_PUBLIC_APP_URL=http://localhost:3000
@@ -54,7 +65,7 @@ GOOGLE_CLIENT_ID=your_google_client_id
 GOOGLE_CLIENT_SECRET=your_google_client_secret
 ```
 
-Create a `.env` file in the `server` folder using `server/.env.example` as a reference:
+### Server (`server/.env`)
 
 ```env
 PORT=5000
@@ -72,7 +83,7 @@ git clone https://github.com/codewithmohammedshohel/B14-A8_Cat-Hermione.git
 cd B14-A8_Cat-Hermione
 ```
 
-### 2. Start the server
+### 2. Run the server
 
 ```bash
 cd server
@@ -80,20 +91,20 @@ npm install
 npm run dev
 ```
 
-### 3. Start the client
+### 3. Run the client
 
 ```bash
-cd client
+cd ../client
 npm install
 npm run dev
 ```
 
-Client runs on `http://localhost:3000` and server runs on `http://localhost:5000`.
+- Client: `http://localhost:3000`
+- Server: `http://localhost:5000`
 
-## Deployment Notes
+## Deployment
 
-- Deploy the **client** to Vercel.
-- Deploy the **server** to Render (or a similar Node hosting platform).
-- Set all environment variables in both deployments.
-- Update `NEXT_PUBLIC_API_URL` to the deployed server URL and `CLIENT_URL` to the deployed client URL.
-- Ensure MongoDB Atlas is used for production.
+- **Client (Vercel):** https://client-mohammedshohelinfo-1737.vercel.app
+- **Server:** Deploy the `server/` folder to Render (or similar Node hosting) and configure environment variables.
+- After server deployment, update `NEXT_PUBLIC_API_URL` in Vercel to the deployed server URL and redeploy the client.
+- For production, use MongoDB Atlas and set secure secrets for `BETTER_AUTH_SECRET` and `JWT_SECRET`.
