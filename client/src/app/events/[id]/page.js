@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import {
@@ -17,7 +17,7 @@ import toast from "react-hot-toast";
 import { useSession } from "@/lib/auth-client";
 import { API_BASE, apiFetch, formatDate, isUpcoming } from "@/lib/api";
 
-export default function EventDetailsPage() {
+function EventDetailsInner() {
   const { id } = useParams();
   const router = useRouter();
   const { data: session, isPending: sessionLoading } = useSession();
@@ -270,5 +270,14 @@ export default function EventDetailsPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+
+export default function EventDetailsPage() {
+  return (
+    <Suspense fallback={<div className="flex min-h-[60vh] items-center justify-center"><span className="loading loading-spinner loading-lg text-[#1f7a5a]"></span></div>}>
+      <EventDetailsInner />
+    </Suspense>
   );
 }

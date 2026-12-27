@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Plus_Jakarta_Sans, Fraunces } from "next/font/google";
 import "./globals.css";
 import Providers from "@/components/Providers";
@@ -43,7 +44,9 @@ export default function RootLayout({ children }) {
       <body className={`${bodyFont.variable} ${displayFont.variable} antialiased`}>
         <Providers>
           <div className="flex min-h-screen flex-col">
-            <Navbar />
+            <Suspense fallback={<div className="h-16 border-b border-base-200 bg-base-100" />}>
+              <Navbar />
+            </Suspense>
             <main className="flex-1">{children}</main>
             <Footer />
           </div>
