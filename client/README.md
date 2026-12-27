@@ -1,8 +1,11 @@
 # HelpingHands — Community Social Development Events Platform
 
-**Live Site:** https://client-mohammedshohelinfo-1737.vercel.app  
-**Client Repository:** https://github.com/codewithmohammedshohel/B14-A8_Cat-Hermione/tree/main/client  
-**Server Repository:** https://github.com/codewithmohammedshohel/B14-A8_Cat-Hermione/tree/main/server
+## Links
+
+- **Live Site:** https://client-mohammedshohelinfo-1737.vercel.app
+- **GitHub Repository (Main):** https://github.com/codewithmohammedshohel/B14-A8_Cat-Hermione
+- **Client Repository:** https://github.com/codewithmohammedshohel/B14-A8_Cat-Hermione/tree/main/client
+- **Server Repository:** https://github.com/codewithmohammedshohel/B14-A8_Cat-Hermione/tree/main/server
 
 HelpingHands is a community-driven social development event management platform where people can create, discover, join, and manage local social service events such as cleanups, plantation drives, donation campaigns, and community support initiatives.
 

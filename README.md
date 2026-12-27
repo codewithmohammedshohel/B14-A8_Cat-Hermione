@@ -1,9 +1,18 @@
 # HelpingHands (B14-A8_Cat-Hermione)
 
-Community-driven social development events platform.
+Community-driven social development events platform where users can create, join, and manage local social service events.
 
-- **Live Site:** https://client-mohammedshohelinfo-1737.vercel.app
-- **Client:** `/client` (Next.js App Router)
-- **Server:** `/server` (Express.js + MongoDB)
+## Links
 
-See [`client/README.md`](./client/README.md) for full setup, features, and environment variables.
+- **Live Site (Vercel):** https://client-mohammedshohelinfo-1737.vercel.app
+- **GitHub Repository:** https://github.com/codewithmohammedshohel/B14-A8_Cat-Hermione
+- **Client (Next.js):** https://github.com/codewithmohammedshohel/B14-A8_Cat-Hermione/tree/main/client
+- **Server (Express API):** https://github.com/codewithmohammedshohel/B14-A8_Cat-Hermione/tree/main/server
+- **Client README (full docs):** [client/README.md](./client/README.md)
+
+## Project Structure
+
+- `/client` — Next.js (App Router) frontend
+- `/server` — Express.js + MongoDB backend
+
+For full features, setup instructions, and environment variables, see [client/README.md](./client/README.md).
