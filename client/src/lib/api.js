@@ -20,6 +20,24 @@ export async function getJwtToken(user) {
   return data.token;
 }
 
+export async function fetchJson(url, options = {}, timeoutMs = 12000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, { ...options, signal: controller.signal });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const error = new Error(data?.message || "Request failed");
+      error.status = res.status;
+      error.data = data;
+      throw error;
+    }
+    return data;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export async function apiFetch(path, options = {}, user = null) {
   const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
 
@@ -30,19 +48,7 @@ export async function apiFetch(path, options = {}, user = null) {
     }
   }
 
-  const res = await fetch(`${API_BASE}${path}`, {
-    ...options,
-    headers,
-  });
-
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    const error = new Error(data?.message || "Request failed");
-    error.status = res.status;
-    error.data = data;
-    throw error;
-  }
-  return data;
+  return fetchJson(`${API_BASE}${path}`, { ...options, headers });
 }
 
 export function formatDate(dateStr) {

@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import EventCard from "@/components/EventCard";
 import EventCardSkeleton from "@/components/EventCardSkeleton";
-import { API_BASE } from "@/lib/api";
+import { API_BASE, fetchJson } from "@/lib/api";
 import toast from "react-hot-toast";
 
 const features = [
@@ -87,10 +87,9 @@ export default function HomePage() {
   useEffect(() => {
     const load = async () => {
       try {
-        const res = await fetch(`${API_BASE}/events/upcoming?limit=6`, {
+        const data = await fetchJson(`${API_BASE}/events/upcoming?limit=6`, {
           cache: "no-store",
         });
-        const data = await res.json();
         setEvents(Array.isArray(data) ? data : []);
       } catch (err) {
         console.error("Failed to load upcoming events", err);

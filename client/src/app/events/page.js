@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Search, Filter, CalendarDays } from "lucide-react";
 import EventCard from "@/components/EventCard";
 import EventCardSkeleton from "@/components/EventCardSkeleton";
-import { API_BASE } from "@/lib/api";
+import { API_BASE, fetchJson } from "@/lib/api";
 
 const EVENT_TYPES = ["all", "Cleanup", "Plantation", "Donation", "Blood Donation", "Health Camp", "Education", "Other"];
 
@@ -21,8 +21,7 @@ export default function UpcomingEventsPage() {
       const params = new URLSearchParams();
       if (selectedType && selectedType !== "all") params.set("type", selectedType);
       if (searchText) params.set("search", searchText);
-      const res = await fetch(`${API_BASE}/events?${params.toString()}`, { cache: "no-store" });
-      const data = await res.json();
+      const data = await fetchJson(`${API_BASE}/events?${params.toString()}`, { cache: "no-store" });
       setEvents(Array.isArray(data) ? data : []);
     } catch (err) {
       console.error("Failed to load events", err);

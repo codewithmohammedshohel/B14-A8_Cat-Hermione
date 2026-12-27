@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import toast from "react-hot-toast";
 import { useSession } from "@/lib/auth-client";
-import { API_BASE, apiFetch, formatDate, isUpcoming } from "@/lib/api";
+import { API_BASE, apiFetch, fetchJson, formatDate, isUpcoming } from "@/lib/api";
 
 function EventDetailsInner() {
   const { id } = useParams();
@@ -33,15 +33,13 @@ function EventDetailsInner() {
   useEffect(() => {
     const loadEvent = async () => {
       try {
-        const res = await fetch(`${API_BASE}/events/${id}`, { cache: "no-store" });
-        if (res.status === 404) {
+        const data = await fetchJson(`${API_BASE}/events/${id}`, { cache: "no-store" });
+        setEvent(data);
+      } catch (err) {
+        if (err?.status === 404) {
           setNotFound(true);
           return;
         }
-        const data = await res.json();
-        if (!res.ok) throw new Error(data?.message || "Failed to load event");
-        setEvent(data);
-      } catch (err) {
         console.error(err);
         toast.error("Could not load this event.");
       } finally {
