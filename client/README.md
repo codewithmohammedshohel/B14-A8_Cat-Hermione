@@ -47,6 +47,58 @@ HelpingHands is a community-driven social development event management platform 
 - JWT (`jsonwebtoken`)
 - CORS + dotenv
 
+## Assignment Requirements Coverage
+
+### Key Rules
+- ✅ **Client commits:** 15+ notable commits on client side.
+- ✅ **Server commits:** 8+ notable commits on server side.
+- ✅ **README:** Meaningful README with website name, live site URL, and 5+ feature bullet points.
+- ✅ **No lorem ipsum:** Real project content used.
+- ✅ **No default alert:** Toast/custom modal used for success/error/confirm actions.
+- ✅ **Hosting:** Client deployed on Vercel; server deploy guide provided for Render.
+- ✅ **Reload/private route behavior:** Routes handled in SPA/Next routing; private routes use auth guard that waits for session loading (no redirect to login on reload for logged-in users).
+
+### Layout & Page Structure
+- ✅ **Navbar:** Logo/name, Upcoming Events, conditional Login/Logout, logged-in profile image + logout, hover shows user name, profile dropdown with Create Event / Manage Events / Joined Events (private).
+- ✅ **Main section:** Route-based dynamic content.
+- ✅ **Footer:** Relevant info, links, contact, categories, and new X logo.
+
+### Authentication
+- ✅ **Login:** Email + password, Google login, link to Register.
+- ✅ **Register:** Name, email, photoURL, password, link to Login.
+- ✅ **Password validation:** Uppercase + lowercase + minimum 6 characters.
+- ✅ **Feedback:** Toast/SweetAlert-style toast messages for success/error.
+- ✅ **No email verification / forgot password** implemented.
+
+### Pages & Functionalities
+- ✅ **Home (Public):** Banner, features, recent 6 upcoming events from DB (MongoDB `.limit()`), gallery, newsletter.
+- ✅ **Create Event (Private):** Title, description, type dropdown (Cleanup/Plantation/Donation etc.), thumbnail URL, location, future date only, creator email stored, success toast + redirect to Upcoming Events.
+- ✅ **Upcoming Events (Public):** Grid cards with thumbnail/title/location/type/date/View Event; only upcoming events shown.
+- ✅ **Event Details (Public):** View details page + Join Event button; join requires login; joined data stored in DB.
+- ✅ **Joined Events (Private):** Shows logged-in user's joined events sorted by event date.
+- ✅ **Manage Events (Private):** Shows only user's created events; update and delete own events.
+
+### UI/Design
+- ✅ Consistent headings/buttons/cards, balanced spacing, uniform image/card sizes, grid layouts, responsive for mobile/tablet/desktop.
+- ✅ New X logo used (not old Twitter bird).
+
+### Challenge Requirements
+- ✅ Validation in Create Event and Update Event forms.
+- ✅ Validation in all authentication-related forms.
+- ✅ Light/Dark theme toggle across the full interface.
+- ✅ JWT validation implemented for protected APIs.
+
+### Optional (Implemented)
+- ✅ Loading skeletons/spinners in key areas.
+- ✅ Profile view and update (name + photo URL).
+- ✅ Extra feature: search and event-type filter on Upcoming Events page.
+
+## Submission
+
+- **Live Site Link:** https://client-mohammedshohelinfo-1737.vercel.app
+- **GitHub Repository (client):** https://github.com/codewithmohammedshohel/B14-A8_Cat-Hermione/tree/main/client
+- **GitHub Repository (server):** https://github.com/codewithmohammedshohel/B14-A8_Cat-Hermione/tree/main/server
+
 ## Authentication & Security
 
 - **Better Auth is required** and configured for authentication in this project.
