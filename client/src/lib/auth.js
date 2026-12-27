@@ -18,7 +18,8 @@ if (process.env.NODE_ENV !== "production") {
 const db = mongoClient.db(dbName);
 
 export const auth = betterAuth({
-  secret: process.env.BETTER_AUTH_SECRET || "helpinghands-dev-secret-change-in-production-2026",
+  appName: "HelpingHands",
+  secret: process.env.BETTER_AUTH_SECRET,
   baseURL: process.env.BETTER_AUTH_URL || process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
   database: mongodbAdapter(db, { client: mongoClient }),
   emailAndPassword: {
@@ -44,7 +45,9 @@ export const auth = betterAuth({
   },
   trustedOrigins: [
     process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
+    process.env.BETTER_AUTH_URL || "http://localhost:3000",
+    "https://client-mohammedshohelinfo-1737.vercel.app",
     "http://localhost:3000",
-  ],
+  ].filter(Boolean),
   plugins: [dash({ apiKey: process.env.BETTER_AUTH_API_KEY })],
 });
