@@ -3,6 +3,7 @@
 ## Links
 
 - **Live Site:** https://client-mohammedshohelinfo-1737.vercel.app
+- **Live Deployment (Vercel):** https://client-5xwym1hn4-mohammedshohelinfo-1737.vercel.app
 - **GitHub Repository (Main):** https://github.com/codewithmohammedshohel/B14-A8_Cat-Hermione
 - **Client Repository:** https://github.com/codewithmohammedshohel/B14-A8_Cat-Hermione/tree/main/client
 - **Server Repository:** https://github.com/codewithmohammedshohel/B14-A8_Cat-Hermione/tree/main/server
@@ -48,8 +49,11 @@ HelpingHands is a community-driven social development event management platform 
 
 ## Authentication & Security
 
+- **Better Auth is required** and configured for authentication in this project.
 - BetterAuth handles email/password and Google authentication on the client.
 - MongoDB adapter stores BetterAuth data in MongoDB.
+- Better Auth Infra (`@better-auth/infra`) is integrated for dashboard connectivity.
+- Production auth URL: `https://client-mohammedshohelinfo-1737.vercel.app/api/auth` (also served on deployment: `https://client-5xwym1hn4-mohammedshohelinfo-1737.vercel.app/api/auth`).
 - Express API uses JWT verification for protected actions (create/update/delete/join/joined/manage endpoints).
 - Private routes are protected on the client with an auth guard that waits for session loading before redirecting.
 
