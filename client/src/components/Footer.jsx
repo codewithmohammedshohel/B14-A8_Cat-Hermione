@@ -140,7 +140,7 @@ export default function Footer() {
 
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-5 text-sm text-gray-400 sm:flex-row lg:px-6">
-          <p>© {new Date().getFullYear()} HelpingHands. All rights reserved.</p>
+          <p>© 2026 HelpingHands. All rights reserved.</p>
           <p className="text-center">
             Built for the community, by the community.
           </p>

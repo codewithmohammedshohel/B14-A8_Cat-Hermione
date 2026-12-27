@@ -17,6 +17,8 @@ if (process.env.NODE_ENV !== "production") {
 const db = mongoClient.db(dbName);
 
 export const auth = betterAuth({
+  secret: process.env.BETTER_AUTH_SECRET || "helpinghands-dev-secret-change-in-production-2026",
+  baseURL: process.env.BETTER_AUTH_URL || process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
   database: mongodbAdapter(db, { client: mongoClient }),
   emailAndPassword: {
     enabled: true,
