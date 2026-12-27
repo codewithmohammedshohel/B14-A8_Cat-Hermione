@@ -46,5 +46,5 @@ export const auth = betterAuth({
     process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
     "http://localhost:3000",
   ],
-  plugins: [dash()],
+  plugins: [dash({ apiKey: process.env.BETTER_AUTH_API_KEY })],
 });
