@@ -352,6 +352,10 @@ app.use((req, res) => {
   res.status(404).send({ message: "Route not found" });
 });
 
-app.listen(port, () => {
-  console.log(`HelpingHands server listening on port ${port}`);
-});
+if (!process.env.VERCEL) {
+  app.listen(port, () => {
+    console.log(`HelpingHands server listening on port ${port}`);
+  });
+}
+
+module.exports = app;
