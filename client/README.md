@@ -1,6 +1,6 @@
 # HelpingHands — Community Social Development Events Platform
 
-**Live Site:** https://helpinghands-community.vercel.app/
+**Live Site:** https://client-mohammedshohelinfo-1737.vercel.app
 
 HelpingHands is a community-driven social development event management platform where people can create, discover, join, and manage local initiatives such as cleanups, donation drives, tree plantations, and more.
 
