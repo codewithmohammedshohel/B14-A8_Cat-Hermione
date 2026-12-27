@@ -18,6 +18,7 @@ This full-stack application solves a common local problem: social initiatives of
 
 - **Live Site (Vercel):** https://client-mohammedshohelinfo-1737.vercel.app
 - **Live Deployment (Vercel):** https://client-5xwym1hn4-mohammedshohelinfo-1737.vercel.app
+- **Live Server API (Vercel):** https://helpinghands-api.vercel.app
 - **GitHub Repository:** https://github.com/codewithmohammedshohel/B14-A8_Cat-Hermione
 - **Client (Next.js):** https://github.com/codewithmohammedshohel/B14-A8_Cat-Hermione/tree/main/client
 - **Server (Express API):** https://github.com/codewithmohammedshohel/B14-A8_Cat-Hermione/tree/main/server
