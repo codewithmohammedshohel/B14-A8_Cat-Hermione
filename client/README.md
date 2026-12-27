@@ -81,7 +81,13 @@ JWT_SECRET=your_long_random_secret
 CLIENT_URL=http://localhost:3000
 ```
 
-## Run Locally
+## Local Development Setup
+
+### Prerequisites
+- Node.js 18+ (recommended)
+- npm
+- MongoDB (local) or MongoDB Atlas connection string
+- Google OAuth credentials (only if you want Google login)
 
 ### 1. Clone the repository
 
@@ -90,28 +96,111 @@ git clone https://github.com/codewithmohammedshohel/B14-A8_Cat-Hermione.git
 cd B14-A8_Cat-Hermione
 ```
 
-### 2. Run the server
+### 2. Configure and run the server (Express)
 
 ```bash
 cd server
 npm install
-npm run dev
 ```
 
-### 3. Run the client
+Create `server/.env`:
+
+```env
+PORT=5000
+MONGODB_URI=mongodb://localhost:27017/helpinghands
+JWT_SECRET=your_long_random_jwt_secret
+CLIENT_URL=http://localhost:3000
+```
+
+Start the server:
 
 ```bash
-cd ../client
-npm install
 npm run dev
 ```
 
-- Client: `http://localhost:3000`
-- Server: `http://localhost:5000`
+Server runs at: `http://localhost:5000`
 
-## Deployment
+### 3. Configure and run the client (Next.js)
 
-- **Client (Vercel):** https://client-mohammedshohelinfo-1737.vercel.app
-- **Server:** Deploy the `server/` folder to Render (or similar Node hosting) and configure environment variables.
-- After server deployment, update `NEXT_PUBLIC_API_URL` in Vercel to the deployed server URL and redeploy the client.
-- For production, use MongoDB Atlas and set secure secrets for `BETTER_AUTH_SECRET` and `JWT_SECRET`.
+Open a new terminal:
+
+```bash
+cd client
+npm install
+```
+
+Create `client/.env.local`:
+
+```env
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+NEXT_PUBLIC_API_URL=http://localhost:5000
+MONGODB_URI=mongodb://localhost:27017/helpinghands
+MONGODB_DB=helpinghands
+BETTER_AUTH_SECRET=your_long_random_better_auth_secret
+BETTER_AUTH_URL=http://localhost:3000
+GOOGLE_CLIENT_ID=your_google_client_id
+GOOGLE_CLIENT_SECRET=your_google_client_secret
+BETTER_AUTH_API_KEY=your_better_auth_infra_api_key
+```
+
+Start the client:
+
+```bash
+npm run dev
+```
+
+Client runs at: `http://localhost:3000`
+
+### 4. Local smoke test checklist
+- Register a new user and login
+- Create an event (future date)
+- View event details and join event
+- Open Joined Events / Manage Events
+- Update/delete your own event
+- Toggle light/dark theme
+
+## Deployment Guide
+
+### A. Deploy Server (Render)
+
+1. Push this repository to GitHub (already done).
+2. In Render, create a new **Web Service**.
+3. Connect the GitHub repo: `B14-A8_Cat-Hermione`.
+4. Set service settings:
+   - **Root Directory:** `server`
+   - **Build Command:** `npm install`
+   - **Start Command:** `npm start`
+5. Add environment variables in Render:
+   - `PORT=5000` (or use Render default port behavior)
+   - `MONGODB_URI=<your MongoDB Atlas URI>`
+   - `JWT_SECRET=<your long random secret>`
+   - `CLIENT_URL=https://client-mohammedshohelinfo-1737.vercel.app` (your deployed client URL)
+6. Deploy and copy the server URL (example: `https://your-server.onrender.com`).
+7. Verify API health: open `https://your-server.onrender.com/` (should return API status JSON).
+
+### B. Deploy Client (Vercel)
+
+1. In Vercel, import the GitHub repo `B14-A8_Cat-Hermione`.
+2. Set project settings:
+   - **Root Directory:** `client`
+   - **Framework Preset:** Next.js
+3. Add environment variables in Vercel:
+   - `NEXT_PUBLIC_APP_URL=https://client-mohammedshohelinfo-1737.vercel.app`
+   - `NEXT_PUBLIC_API_URL=https://your-server.onrender.com`
+   - `MONGODB_URI=<your MongoDB Atlas URI>`
+   - `MONGODB_DB=helpinghands`
+   - `BETTER_AUTH_SECRET=<your long random secret>`
+   - `BETTER_AUTH_URL=https://client-mohammedshohelinfo-1737.vercel.app`
+   - `GOOGLE_CLIENT_ID=<your Google OAuth client id>` (optional)
+   - `GOOGLE_CLIENT_SECRET=<your Google OAuth client secret>` (optional)
+   - `BETTER_AUTH_API_KEY=<your Better Auth Infra key>` (if using dash)
+4. Deploy the project.
+5. After server URL is final, make sure `NEXT_PUBLIC_API_URL` points to it and redeploy client if needed.
+
+### C. Post-Deployment Checks
+
+- Confirm `CLIENT_URL` (server) matches your real Vercel domain.
+- Confirm `NEXT_PUBLIC_API_URL` (client) points to the deployed Render server.
+- Confirm Better Auth works on: `https://client-mohammedshohelinfo-1737.vercel.app/api/auth`
+- Test create/join/manage events on the live site (not just localhost).
+- Use MongoDB Atlas in production (not local MongoDB).
