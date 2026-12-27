@@ -145,11 +145,12 @@ async function run() {
       res.send(result);
     });
 
-    // All events (public) - includes past too? spec says upcoming page shows upcoming only.
-    // This endpoint returns upcoming by default; can be used generally.
+    // Upcoming events listing (public) - supports type and search filters
     app.get("/events", async (req, res) => {
       const type = req.query.type;
       const search = req.query.search;
+      const limit = Math.max(0, parseInt(req.query.limit) || 0);
+
       const today = new Date();
       today.setHours(0, 0, 0, 0);
       const todayStr = today.toISOString().slice(0, 10);
@@ -162,10 +163,10 @@ async function run() {
         query.title = { $regex: search, $options: "i" };
       }
 
-      const result = await eventsCollection
-        .find(query)
-        .sort({ eventDate: 1 })
-        .toArray();
+      let cursor = eventsCollection.find(query).sort({ eventDate: 1, createdAt: -1 });
+      if (limit > 0) cursor = cursor.limit(limit);
+
+      const result = await cursor.toArray();
       res.send(result);
     });
 
