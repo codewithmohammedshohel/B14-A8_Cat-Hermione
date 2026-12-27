@@ -48,9 +48,102 @@ This full-stack application solves a common local problem: social initiatives of
 - `/client` — Next.js frontend application
 - `/server` — Express.js backend API
 
+## Local Development Guide
+
+### Prerequisites
+- Node.js 18+
+- npm
+- MongoDB (local) or MongoDB Atlas
+
+### 1. Clone the repository
+```bash
+git clone https://github.com/codewithmohammedshohel/B14-A8_Cat-Hermione.git
+cd B14-A8_Cat-Hermione
+```
+
+### 2. Run Server (Express)
+```bash
+cd server
+npm install
+```
+
+Create `server/.env`:
+```env
+PORT=5000
+MONGODB_URI=mongodb://localhost:27017/helpinghands
+JWT_SECRET=your_long_random_jwt_secret
+CLIENT_URL=http://localhost:3000
+```
+
+Start server:
+```bash
+npm run dev
+```
+Server URL: `http://localhost:5000`
+
+### 3. Run Client (Next.js)
+Open a new terminal:
+```bash
+cd client
+npm install
+```
+
+Create `client/.env.local`:
+```env
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+NEXT_PUBLIC_API_URL=http://localhost:5000
+MONGODB_URI=mongodb://localhost:27017/helpinghands
+MONGODB_DB=helpinghands
+BETTER_AUTH_SECRET=your_long_random_better_auth_secret
+BETTER_AUTH_URL=http://localhost:3000
+GOOGLE_CLIENT_ID=your_google_client_id
+GOOGLE_CLIENT_SECRET=your_google_client_secret
+BETTER_AUTH_API_KEY=your_better_auth_infra_api_key
+```
+
+Start client:
+```bash
+npm run dev
+```
+Client URL: `http://localhost:3000`
+
+## Live Deployment Guide
+
+### A. Deploy Server on Render
+1. Create a Render **Web Service** from this GitHub repo.
+2. Set:
+   - **Root Directory:** `server`
+   - **Build Command:** `npm install`
+   - **Start Command:** `npm start`
+3. Add server env vars:
+   - `MONGODB_URI` = MongoDB Atlas URI
+   - `JWT_SECRET` = secure random secret
+   - `CLIENT_URL` = `https://client-mohammedshohelinfo-1737.vercel.app`
+4. Deploy and confirm API health at `https://<your-server>.onrender.com/`.
+
+### B. Deploy Client on Vercel
+1. Import the same GitHub repo into Vercel.
+2. Set:
+   - **Root Directory:** `client`
+   - **Framework:** Next.js
+3. Add client env vars:
+   - `NEXT_PUBLIC_APP_URL=https://client-mohammedshohelinfo-1737.vercel.app`
+   - `NEXT_PUBLIC_API_URL=https://<your-server>.onrender.com`
+   - `MONGODB_URI=<MongoDB Atlas URI>`
+   - `MONGODB_DB=helpinghands`
+   - `BETTER_AUTH_SECRET=<secure random secret>`
+   - `BETTER_AUTH_URL=https://client-mohammedshohelinfo-1737.vercel.app`
+   - `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` (optional, for Google login)
+   - `BETTER_AUTH_API_KEY` (for Better Auth Infra)
+4. Deploy/redeploy after env vars are saved.
+
+### C. Post-Deploy Checklist
+- `NEXT_PUBLIC_API_URL` points to live server
+- `CLIENT_URL` on server points to live Vercel domain
+- Better Auth endpoint works: `https://client-mohammedshohelinfo-1737.vercel.app/api/auth`
+- Test register/login, create event, join event, manage event, and private-route reload
+
 ## Documentation
 
 - Full client documentation, setup, deployment guide, and requirements checklist: [client/README.md](./client/README.md)
 - Server API/setup/deployment guide: [server/README.md](./server/README.md)
-
-**Better Auth is required** for this project (configured with BetterAuth + MongoDB adapter). Auth endpoint: `https://client-mohammedshohelinfo-1737.vercel.app/api/auth`.
