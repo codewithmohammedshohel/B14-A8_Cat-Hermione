@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
-import { Menu, X, LogOut, Leaf, CalendarPlus, ClipboardList, HeartHandshake } from "lucide-react";
+import { Menu, X, LogOut, Leaf, CalendarPlus, ClipboardList, HeartHandshake, User } from "lucide-react";
 import { useSession, signOut } from "@/lib/auth-client";
 import ThemeToggle from "./ThemeToggle";
 import toast from "react-hot-toast";
@@ -113,6 +113,12 @@ export default function Navbar() {
                   </li>
                   <div className="divider my-0"></div>
                   <li>
+                    <Link href="/profile" className="gap-2">
+                      <User size={16} className="text-[#1f7a5a]" />
+                      My Profile
+                    </Link>
+                  </li>
+                  <li>
                     <Link href="/create-event" className="gap-2">
                       <CalendarPlus size={16} className="text-[#1f7a5a]" />
                       Create Event
@@ -194,6 +200,9 @@ export default function Navbar() {
                     <p className="truncate text-xs text-base-content/60">{user.email}</p>
                   </div>
                 </div>
+                <Link href="/profile" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-base-content/80">
+                  My Profile
+                </Link>
                 <Link href="/create-event" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-base-content/80">
                   Create Event
                 </Link>
